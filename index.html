@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>💖 Cartinha Especial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #301860, #0b0620);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ===== MENU ===== */
+#menuBtn {
+  position: fixed;
+  top: 15px;
+  right: 18px;
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 100;
+}
+
+#sideMenu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: rgba(20,10,40,0.95);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  transition: 0.4s;
+  z-index: 200;
+}
+
+#sideMenu.active {
+  right: 0;
+}
+
+#sideMenu h3 {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 5px;
+}
+
+#sideMenu p, #sideMenu li, #sideMenu a {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-top: 8px;
+}
+
+#sideMenu ul {
+  margin-left: 15px;
+}
+
+#sideMenu a {
+  color: #ff9de6;
+  text-decoration: none;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 32px;
+  width: 90%;
+  max-width: 460px;
+  text-align: center;
+  box-shadow: 0 0 45px rgba(255, 105, 180, 0.25);
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input {
+  margin-top: 15px;
+  padding: 13px;
+  width: 100%;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+button {
+  margin-top: 18px;
+  padding: 13px;
+  width: 100%;
+  border-radius: 15px;
+  border: none;
+  background: linear-gradient(135deg, #ff4ecd, #ff85e4);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ===== STICKERS ===== */
+.sticker {
+  position: absolute;
+  font-size: 1.8rem;
+}
+
+.st1 { top: -15px; left: -10px; }
+.st2 { top: -15px; right: -10px; }
+.st3 { bottom: -15px; left: 15px; }
+
+/* ===== HEARTS ===== */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* ===== ADMIN ===== */
+table {
+  width: 100%;
+  font-size: 0.7rem;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+td, th {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 6px;
+}
+
+/* ===== LOVE PANEL ===== */
+#lovePanel {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff0080, #7928ca);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 999;
+}
+
+#lovePanel h1 {
+  font-size: 3rem;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="menuBtn" onclick="toggleMenu()">☰</div>
+
+<div id="sideMenu">
+  <h3>Admin</h3>
+  <p onclick="openAdmin()" style="cursor:pointer;">Acessar painel</p>
+
+  <h3>Curiosidades sobre mim</h3>
+  <p>• Gosto muito de animes, principalmente One Piece.</p>
+  <p>• Sou uma pessoa legal.</p>
+  <p>• Valorizo amizades verdadeiras e conexões reais.</p>
+  <p id="secretName" style="display:none;">💖 Minha namorada: Thauany</p>
+
+  <h3>Amigos do peito</h3>
+  <ul>
+    <li>Anny (minha mulher)</li>
+    <li>Gabriel</li>
+    <li>Camila</li>
+    <li>Kiss</li>
+  </ul>
+
+  <h3>Roblox</h3>
+  <p>Usuário: <b>jpgames321ut</b></p>
+  <a href="https://www.roblox.com/pt/users/3049537338/profile?friendshipSourceType=PlayerSearch" target="_blank">
+    Ver perfil
+  </a>
+</div>
+
+<div class="card" id="loginCard">
+  <span class="sticker st1">💌</span>
+  <span class="sticker st2">✨</span>
+  <span class="sticker st3">💖</span>
+
+  <h2>Qual é a data do meu nascimento?</h2>
+  <input id="nameInput" placeholder="Seu primeiro nome">
+  <input id="dateInput" placeholder="DD/MM/AAAA">
+  <button onclick="checkAccess()">Entrar</button>
+</div>
+
+<div class="card" id="letterCard" style="display:none; text-align:left;">
+  <div id="letterText"></div>
+</div>
+
+<div class="card" id="adminPanel" style="display:none;">
+  <h2>Histórico de acessos</h2>
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>IP</th><th>Data</th><th>Navegador</th></tr>
+    </thead>
+    <tbody id="logTable"></tbody>
+  </table>
+</div>
+
+<div id="lovePanel">
+  <h1>EU TE AMO 💖</h1>
+  <p>Mais do que palavras conseguem explicar.</p>
+</div>
+
+<script>
+const CORRECT_DATE = "08/06/2010";
+const ADMIN_PASS = "2603";
+
+function toggleMenu() {
+  document.getElementById("sideMenu").classList.toggle("active");
+}
+
+function checkAccess() {
+  const date = dateInput.value.trim();
+  const name = nameInput.value.trim();
+
+  if (!name) return alert("Digite seu nome 💕");
+  if (date !== CORRECT_DATE) return alert("Resposta incorreta 😅");
+
+  loginCard.style.display = "none";
+  letterCard.style.display = "block";
+
+  letterText.innerHTML = `
+  <h2 style="text-align:center; font-size:1.9rem; margin-bottom:22px;">
+    Caro, amigo(a),
+  </h2>
+  <p style="font-size:1.05rem; line-height:1.85;">
+  Se você recebeu esta mensagem, saiba que isso não aconteceu por acaso.
+  Ela existe porque você é alguém muito importante para mim.<br><br>
+  Sua presença faz diferença nos detalhes mais simples.
+  Que você nunca se esqueça do seu valor.<br><br>
+  Com carinho,<br>💖
+  </p>`;
+
+  spawnHearts();
+  logAccess(name);
+}
+
+function spawnHearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💗";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+}
+
+async function logAccess(name) {
+  try {
+    const r = await fetch("https://api.ipify.org?format=json");
+    const d = await r.json();
+    const logs = JSON.parse(localStorage.getItem("logs") || "[]");
+    logs.push({
+      name,
+      ip: d.ip,
+      date: new Date().toLocaleString(),
+      ua: navigator.userAgent
+    });
+    localStorage.setItem("logs", JSON.stringify(logs));
+  } catch {}
+}
+
+function openAdmin() {
+  const pass = prompt("Senha do admin:");
+  if (pass !== ADMIN_PASS) return;
+  adminPanel.style.display = "block";
+
+  logTable.innerHTML = "";
+  JSON.parse(localStorage.getItem("logs") || "[]").forEach(l => {
+    logTable.innerHTML += `
+    <tr>
+      <td>${l.name}</td>
+      <td>${l.ip}</td>
+      <td>${l.date}</td>
+      <td>${l.ua}</td>
+    </tr>`;
+  });
+}
+
+/* ===== SEGREDO ===== */
+let tapCount = 0, tapTimer;
+
+document.addEventListener("click", e => {
+  if (e.target.innerText === "Caro, amigo(a),") {
+    tapCount++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => tapCount = 0, 800);
+
+    if (tapCount === 5) {
+      const nome = prompt("Nome da sua namorada:");
+      if (nome && nome.toLowerCase() === "thauany") {
+        lovePanel.style.display = "flex";
+        document.getElementById("secretName").style.display = "block";
+      }
+      tapCount = 0;
+    }
+  }
+});
+</script>
+
+</body>
+</html>
